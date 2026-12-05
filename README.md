@@ -60,3 +60,12 @@ python3 vram_match.py --vram 48 --budget 1.50 --rent-now --json
 ## License
 
 MIT
+
+## Free New-Account Cloud GPU Credits
+
+Before paying out of pocket to benchmark a model:
+
+- **Vultr:** [$300 free credit for 30 days](https://fastgpu.co/free-gpu-credits/vultr?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) (125+ hours on a 1x A100 80GB at current rates)
+- **RunPod:** [New-account referral bonus](https://fastgpu.co/free-gpu-credits/runpod?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) on first deposit
+
+*Disclosure: FastGPU earns a referral commission on qualifying partner signups.*
