@@ -25,21 +25,30 @@ def fetch_match(
     precision: str | None,
     context: int | None,
     budget: float | None,
+    duration_hours: float | None,
+    engram_placement: str | None,
+    signup_credit: bool,
     rent_now: bool,
     limit: int,
 ) -> dict:
-    params: dict[str, str] = {"limit": str(limit)}
+    params: dict[str, str] = {"limit": str(limit), "order": "recommended"}
     if model:
         params["model"] = model
     if vram_gb is not None:
         params["vram_gb"] = str(vram_gb)
     if precision:
-        norm = {"q4": "int4", "fp4": "int4", "fp8": "int8"}.get(precision.lower(), precision.lower())
+        norm = {"q4": "int4", "fp4": "int4", "fp8": "int8", "bf16": "fp16"}.get(precision.lower(), precision.lower())
         params["precision"] = norm
     if context is not None:
-        params["context"] = str(context)
+        params["context_tokens"] = str(context)
     if budget is not None:
-        params["budget"] = str(budget)
+        params["budget_usd_hr"] = str(budget)
+    if duration_hours is not None:
+        params["duration_hours"] = str(duration_hours)
+    if engram_placement:
+        params["engram_placement"] = engram_placement
+    if signup_credit:
+        params["signup_credit"] = "true"
     if rent_now:
         params["rent_now"] = "true"
 
@@ -109,6 +118,15 @@ def render_output(data: dict, model_arg: str | None, rent_now: bool, limit: int)
 
     if calc_url:
         print(f"\nInteractive VRAM breakdown : {calc_url}")
+    credit = data.get("new_account_credit_match")
+    if credit:
+        nc = credit.get("new_account_credit") or {}
+        cnt = credit.get("gpu_count") or 1
+        gpu_label = f"{cnt}x {credit.get('gpu', '?')}" if cnt > 1 else str(credit.get("gpu", "?"))
+        print(
+            f"New-account starter credit : {gpu_label} on {credit.get('provider_label')} "
+            f"(${credit.get('effective_usd_hr')}/hr, ${nc.get('usd')} credit) -> {credit.get('rent_url')}"
+        )
     if model_arg and "/" in model_arg:
         print(f"Live Markdown SVG badge    : ![VRAM](https://fastgpu.co/badge/model/{model_arg}.svg)")
 
@@ -121,7 +139,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "model",
         nargs="?",
-        help="Hugging Face repo ID or model slug (e.g. Qwen/Qwen3.8-27B, deepseek-ai/DeepSeek-V3)",
+        help="Hugging Face repo ID or model slug (e.g. mistralai/NemoChonk-Nano-95B-A7B-Preview, deepseek-ai/DeepSeek-V4.1-Flash-1214)",
     )
     parser.add_argument("--vram", type=float, dest="vram_gb", help="Required VRAM in GB (alternative to model)")
     parser.add_argument(
@@ -131,6 +149,20 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--context", type=int, help="Context length in tokens (e.g. 8192, 32768)")
     parser.add_argument("--budget", type=float, help="Maximum hourly budget in USD (e.g. 1.50)")
+    parser.add_argument("--duration-hours", type=float, dest="duration_hours", help="Expected job runtime in hours (calculates billed total)")
+    parser.add_argument(
+        "--engram-placement",
+        choices=["gpu", "host"],
+        dest="engram_placement",
+        help="For Engram models (DeepSeek-V4.1): keep Engram tables on gpu (default) or offload to host RAM",
+    )
+    parser.add_argument(
+        "--signup-credit",
+        action="store_true",
+        default=False,
+        dest="signup_credit",
+        help="Include verified new-account starter credit options alongside matches",
+    )
     parser.add_argument(
         "--rent-now",
         action="store_true",
@@ -142,7 +174,7 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     if not args.model and args.vram_gb is None:
-        parser.error("Provide either a Hugging Face model ID (e.g. Qwen/Qwen3.8-27B) or --vram <GB>.")
+        parser.error("Provide either a Hugging Face model ID (e.g. mistralai/NemoChonk-Nano-95B-A7B-Preview) or --vram <GB>.")
 
     data = fetch_match(
         model=args.model,
@@ -150,6 +182,9 @@ def main(argv: list[str] | None = None) -> int:
         precision=args.precision,
         context=args.context,
         budget=args.budget,
+        duration_hours=args.duration_hours,
+        engram_placement=args.engram_placement,
+        signup_credit=args.signup_credit,
         rent_now=args.rent_now,
         limit=args.limit,
     )
