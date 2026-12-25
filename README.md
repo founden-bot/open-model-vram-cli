@@ -63,7 +63,7 @@ python3 vram_match.py --vram 48 --budget 1.00 --rent-now --json
 
 ## Use Inside AI Coding Assistants (Zero Auth)
 
-FastGPU also exposes a free remote MCP server (`https://fastgpu.co/api/mcp`) with `list_gpu_prices`, `match_workload`, and `estimate_finetune_cost`:
+FastGPU also exposes a free remote MCP server (`https://fastgpu.co/api/mcp`, Official MCP Registry `co.fastgpu/fastgpu` v1.6.0) with `list_gpu_prices`, `match_workload`, `estimate_finetune_cost` (backed by real measured 8-GPU speeds), `plan_gpu_job`, `price_gpu_cluster`, and `check_gpu_quote`:
 
 - **Claude Code:** `/plugin install fastgpu --marketplace founden-bot/fastgpu-claude-plugin`
 - **Gemini CLI:** `gemini extensions install https://github.com/founden-bot/fastgpu-gemini`
@@ -78,8 +78,9 @@ FastGPU also exposes a free remote MCP server (`https://fastgpu.co/api/mcp`) wit
 
 ## Related Open Resources
 
-- **Q1 2027 Live Cloud GPU Pricing Matrix**: [fastgpu.co/gpu-pricing](https://fastgpu.co/gpu-pricing?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli)
-- **Interactive VRAM & Cost Calculators**: [fastgpu.co/vram-calculator](https://fastgpu.co/vram-calculator?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) · [LLM Training & Inference Cost Calculator](https://fastgpu.co/tools/llm-training-inference-cost-calculator?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli)
+- **Q1 2027 Live Cloud GPU Pricing & Hyperscaler Exit**: [fastgpu.co/gpu-pricing](https://fastgpu.co/gpu-pricing?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) · [Hyperscaler vs GPU Cloud Savings Space](https://huggingface.co/spaces/fastgpu/hyperscaler-vs-gpu-cloud-calculator) · [Startup GPU Credits](https://fastgpu.co/free-gpu-credits/startups?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli)
+- **GPU Job Cost, Runtime & Spot Planner**: [fastgpu.co/gpu-job-cost-calculator](https://fastgpu.co/gpu-job-cost-calculator?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) · [Measured 8-GPU Fine-Tuning Benchmarks (CC BY 4.0)](https://huggingface.co/datasets/fastgpu/llm-finetune-gpu-benchmarks)
+- **Interactive VRAM & Cost Calculators**: [fastgpu.co/vram-calculator](https://fastgpu.co/vram-calculator?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) · [Fine-Tuning Cost Calculator](https://fastgpu.co/fine-tuning-cost-calculator?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli) · [LLM Training & Inference Cost Calculator](https://fastgpu.co/tools/llm-training-inference-cost-calculator?utm_source=github&utm_medium=readme&utm_campaign=open-model-vram-cli)
 - **Open Model VRAM Requirements Dataset (CC BY 4.0, daily refresh)**: [huggingface.co/datasets/fastgpu/open-model-vram-requirements](https://huggingface.co/datasets/fastgpu/open-model-vram-requirements)
 - **Live Cloud GPU Prices Dataset (CC BY 4.0, daily refresh)**: [huggingface.co/datasets/fastgpu/cloud-gpu-prices](https://huggingface.co/datasets/fastgpu/cloud-gpu-prices)
 - **Interactive Hugging Face Spaces**:
